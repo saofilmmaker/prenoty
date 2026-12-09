@@ -185,7 +185,7 @@ export default function DashboardAdmin() {
     { lbl: "Vedi dettagli", azione: (s) => setSaloneScelto(s) },
     { lbl: "Invia email al titolare", azione: (s) => window.open(`mailto:${s.email}?subject=Prenoty - Comunicazione importante`, "_blank") },
     { lbl: "Chiama titolare", azione: (s) => window.open(`tel:${s.tel}`, "_blank") },
-    { lbl: "🎁 Concedi uso gratis", azione: (s) => setModalUsoGratis({ salone: s, durata: "lifetime" }), gratis: true },
+    { lbl: "Concedi uso gratis", azione: (s) => setModalUsoGratis({ salone: s, durata: "lifetime" }), gratis: true },
     { lbl: "Sospendi account", azione: (s) => sospendiAccount(s), pericoloso: true },
   ];
 
@@ -870,7 +870,7 @@ export default function DashboardAdmin() {
                                         cursor: "pointer",
                                       }}
                                     >
-                                      {az.lbl}
+                                      {az.gratis && <Gift size={14} style={{ marginRight: 8, verticalAlign: "-2px" }} />}{az.lbl}
                                     </button>
                                   ))}
                                 </div>
