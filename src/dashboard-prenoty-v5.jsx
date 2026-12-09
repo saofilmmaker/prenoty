@@ -1347,7 +1347,8 @@ useEffect(() => {
       return;
     }
     if (salone.abbonamentoAttivo) return; // ha pagato, ok
-    if (salone.pianoSpeciale) return; // uso gratis concesso dall'admin, ok
+    // Uso gratis concesso dall'admin: "a vita" passa sempre, a tempo passa finché la data non è arrivata
+    if (salone.pianoSpeciale && (salone.pianoSpeciale === "lifetime" || giorniProvaRimasti === null || giorniProvaRimasti > 0)) return;
     if (giorniProvaRimasti !== null && giorniProvaRimasti <= 0) {
       navigate("/blocco");
     }
@@ -4817,7 +4818,54 @@ useEffect(() => {
                       <div className="text-xs mt-0.5" style={{ color: T.textMuted }}>Accesso completo — pagamento unico effettuato</div>
                     </div>
                   </div>
-                ) : (
+                ) : salone.pianoSpeciale ? (() => {
+                  // Uso gratuito concesso dall'admin: a vita oppure fino a una data
+                  const aVita = salone.pianoSpeciale === "lifetime" || !salone.provaScadeIl;
+                  const fino = !aVita ? new Date(salone.provaScadeIl) : null;
+                  const giorni = fino ? Math.ceil((fino - new Date()) / 86400000) : null;
+                  const inScadenza = !aVita && giorni <= 30;
+                  const dataTesto = fino ? fino.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+                  const colore = inScadenza ? "#8a5a00" : T.accent;
+                  return (
+                    <div>
+                      <div className="p-4 border flex items-center gap-3" style={{ backgroundColor: inScadenza ? "#fff8e1" : T.accentSoft, borderColor: inScadenza ? "#e0b400" : T.accent, borderRadius: 10 }}>
+                        {inScadenza ? <Clock className="w-5 h-5 flex-shrink-0" style={{ color: colore }} /> : <Gift className="w-5 h-5 flex-shrink-0" style={{ color: colore }} />}
+                        <div>
+                          <div className="text-sm font-medium" style={{ color: colore }}>{inScadenza ? "Uso gratuito in scadenza" : "Uso gratuito ✓"}</div>
+                          <div className="text-xs mt-0.5" style={{ color: T.textMuted }}>
+                            {aVita
+                              ? "Accesso completo — gratis a vita"
+                              : inScadenza
+                                ? (giorni > 0 ? `Gratis fino al ${dataTesto} — ${giorni === 1 ? "resta 1 giorno" : `restano ${giorni} giorni`}` : `Gratis fino al ${dataTesto} — scaduto`)
+                                : `Accesso completo — gratis fino al ${dataTesto}`}
+                          </div>
+                        </div>
+                      </div>
+                      {inScadenza && (
+                        <button
+                          onClick={async () => {
+                            try {
+                              const res = await fetch("/api/create-checkout-session", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ saloneId: salone.dbId, email: salone.email, nomeNegozio: salone.nome }),
+                              });
+                              const data = await res.json();
+                              if (data.url) window.location.href = data.url;
+                              else alert("Errore: " + (data.error || "risposta non valida"));
+                            } catch (err) {
+                              alert("Errore di rete: " + err.message);
+                            }
+                          }}
+                          className="w-full py-3 text-sm tracking-widest mt-3"
+                          style={{ backgroundColor: T.accent, color: "#fff", border: "none", letterSpacing: "0.15em", borderRadius: 8, cursor: "pointer" }}
+                        >
+                          ACQUISTA ORA — €299
+                        </button>
+                      )}
+                    </div>
+                  );
+                })() : (
                   <div className="space-y-4">
                     <div className="p-4 border" style={{ backgroundColor: T.bg, borderColor: T.border, borderRadius: 10 }}>
                       <div className="flex items-baseline gap-2 mb-1">

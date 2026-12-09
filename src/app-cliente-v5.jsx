@@ -754,7 +754,9 @@ export default function AppCliente() {
 
   // Account sospeso dall'admin, oppure prova scaduta senza pagamento e senza piano speciale concesso
   const accountSospeso = salone.stato_abbonamento === "sospeso";
-  const provaScadutaSenzaPagamento = !salone.abbonamento_attivo && !salone.piano_speciale && salone.prova_scade_il && new Date(salone.prova_scade_il) < new Date();
+  // Uso gratis concesso dall'admin: "a vita" sempre valido, a tempo valido finché la data non è passata
+  const usoGratisValido = !!salone.piano_speciale && (salone.piano_speciale === "lifetime" || !salone.prova_scade_il || new Date(salone.prova_scade_il) >= new Date());
+  const provaScadutaSenzaPagamento = !salone.abbonamento_attivo && !usoGratisValido && salone.prova_scade_il && new Date(salone.prova_scade_il) < new Date();
   if (accountSospeso || provaScadutaSenzaPagamento) return (
     <>
       <Helmet>

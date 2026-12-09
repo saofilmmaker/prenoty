@@ -1055,7 +1055,7 @@ export default function DashboardAdmin() {
           <div onClick={(e) => e.stopPropagation()} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 12, padding: "32px 28px", maxWidth: 500, width: "100%", fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", color: T.text }}>
             <h3 style={{ fontSize: 22, fontWeight: 400, margin: "0 0 6px" }}>🎁 Concedi uso gratis</h3>
             <p style={{ fontSize: 13, color: T.textSoft, margin: "0 0 20px" }}>
-              <strong style={{ color: T.text }}>{modalUsoGratis.salone.nome}</strong> userà Prenoty senza addebiti per il periodo scelto. Il titolare riceverà un'email con la buona notizia.
+              <strong style={{ color: T.text }}>{modalUsoGratis.salone.nome}</strong> userà Prenoty senza addebiti per il periodo scelto.
             </p>
 
             <div style={{ fontSize: 11, color: T.textMuted, letterSpacing: "0.15em", marginBottom: 8 }}>SCEGLI LA DURATA</div>
