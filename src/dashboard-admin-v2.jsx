@@ -12,6 +12,13 @@ import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircl
 // "1anno" -> "1 anno", "3mesi" -> "3 mesi"
 const nomePiano = (p) => String(p).replace(/(\d)([a-zA-Z])/, "$1 $2");
 
+// Etichetta del piano calcolata dai dati veri (pagamento, uso gratis), non dalla colonna "piano"
+const pianoLabel = (s) =>
+  s.abbonamentoAttivo ? "Pagato"
+  : s.pianoSpeciale ? (s.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${nomePiano(s.pianoSpeciale)}`)
+  : s.piano === 0 ? "Prova"
+  : `${s.piano}€/mese`;
+
 function CambioPasswordAdmin({ T }) {
   const [nuova, setNuova] = React.useState("");
   const [conferma, setConferma] = React.useState("");
@@ -130,7 +137,15 @@ export default function DashboardAdmin() {
           piano: prezziPiano[s.piano] ?? 0,
           pianoNome: s.piano || "trial",
           pianoSpeciale: s.piano_speciale || null,
-          stato: statoMap[s.stato_abbonamento] ?? "trial",
+          stato: (() => {
+            const adesso = new Date();
+            if (s.stato_abbonamento === "sospeso") return "pagamento_fallito";
+            if (s.stato_abbonamento === "cancellato") return "annullato";
+            if (s.abbonamento_attivo || s.stato_abbonamento === "attivo") return "pagante";
+            if (s.piano_speciale && (s.piano_speciale === "lifetime" || !s.prova_scade_il || new Date(s.prova_scade_il) >= adesso)) return "gratuito";
+            if (s.prova_scade_il && new Date(s.prova_scade_il) < adesso) return "scaduto";
+            return "trial";
+          })(),
           ultimoPagamento: null,
           prossimoRinnovo: s.abbonamento_scadenza ? s.abbonamento_scadenza.slice(0, 10) : null,
           provaScadeIl: (() => {
@@ -314,7 +329,9 @@ export default function DashboardAdmin() {
     const map = {
       pagante:           { lbl: "Pagante",       bg: T.successSoft, color: T.success, icon: CheckCircle },
       trial:             { lbl: "In prova",      bg: T.accentSoft,  color: T.accent,  icon: Clock },
-      pagamento_fallito: { lbl: "Pagamento KO",  bg: T.dangerSoft,  color: T.danger,  icon: AlertCircle },
+      pagamento_fallito: { lbl: "Sospeso",       bg: T.dangerSoft,  color: T.danger,  icon: AlertCircle },
+      gratuito:          { lbl: "Uso gratuito",  bg: T.successSoft, color: T.success, icon: CheckCircle },
+      scaduto:           { lbl: "Scaduto",       bg: T.dangerSoft,  color: T.danger,  icon: AlertCircle },
       annullato:         { lbl: "Annullato",     bg: T.hover,       color: T.textMuted, icon: XCircle },
     };
     return map[stato] || map.pagante;
@@ -621,7 +638,9 @@ export default function DashboardAdmin() {
                 <option value="tutti">Tutti gli stati</option>
                 <option value="pagante">Solo paganti</option>
                 <option value="trial">In prova</option>
-                <option value="pagamento_fallito">Pagamento fallito</option>
+                <option value="gratuito">Uso gratuito</option>
+                <option value="scaduto">Scaduti</option>
+                <option value="pagamento_fallito">Sospesi</option>
                 <option value="annullato">Annullati</option>
               </select>
 
@@ -733,8 +752,10 @@ export default function DashboardAdmin() {
                             </div>
                           </td>
                           <td style={td}>
-                            {s.piano === 0 ? (
-                              <span style={{ color: T.textMuted, fontStyle: "italic", textTransform: "capitalize" }}>{s.pianoNome || "Trial"}</span>
+                            {s.abbonamentoAttivo ? (
+                              <span style={{ color: T.accent, fontWeight: 500 }}>Pagato</span>
+                            ) : s.piano === 0 ? (
+                              !s.pianoSpeciale && <span style={{ color: T.textMuted, fontStyle: "italic" }}>Prova</span>
                             ) : (
                               <span style={{ color: T.accent, fontWeight: 500 }}>
                                 {s.piano}€/m
@@ -1143,8 +1164,8 @@ export default function DashboardAdmin() {
             <div style={{ background: T.bg, borderRadius: 10, padding: "14px 16px", marginBottom: 16 }}>
               <div style={{ fontSize: 11, color: T.textMuted, letterSpacing: "0.1em", marginBottom: 10 }}>ABBONAMENTO</div>
               {[
-                { lbl: "Stato", val: saloneScelto.stato },
-                { lbl: "Piano", val: saloneScelto.piano === 0 ? saloneScelto.pianoNome : `${saloneScelto.piano}€/mese` },
+                { lbl: "Stato", val: badgeStato(saloneScelto.stato).lbl },
+                { lbl: "Piano", val: pianoLabel(saloneScelto) },
                 { lbl: "Iscritto il", val: saloneScelto.iscritto },
                 { lbl: "Prossimo rinnovo", val: saloneScelto.prossimoRinnovo || "—" },
                 { lbl: "Prenotazioni totali", val: saloneScelto.prenotazioni },
