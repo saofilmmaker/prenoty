@@ -9,6 +9,9 @@ import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircl
 // =============================================================
 
 
+// "1anno" -> "1 anno", "3mesi" -> "3 mesi"
+const nomePiano = (p) => String(p).replace(/(\d)([a-zA-Z])/, "$1 $2");
+
 function CambioPasswordAdmin({ T }) {
   const [nuova, setNuova] = React.useState("");
   const [conferma, setConferma] = React.useState("");
@@ -20,9 +23,7 @@ function CambioPasswordAdmin({ T }) {
     if (nuova.length < 8) { setMsg({ tipo: "errore", testo: "Minimo 8 caratteri" }); return; }
     setLoading(true);
     try {
-      const { createClient } = await import("@supabase/supabase-js");
-      const sb = createClient("https://lievvbydmynrdrmgxljm.supabase.co", "sb_publishable_5F_dQ3i8fsEuNmS9kXazcA_CWONTYqF");
-      const { error } = await sb.auth.updateUser({ password: nuova });
+      const { error } = await supabase.auth.updateUser({ password: nuova });
       if (error) setMsg({ tipo: "errore", testo: error.message });
       else { setMsg({ tipo: "ok", testo: "Password aggiornata!" }); setNuova(""); setConferma(""); }
     } catch(e) { setMsg({ tipo: "errore", testo: "Errore imprevisto" }); }
@@ -53,21 +54,21 @@ export default function DashboardAdmin() {
   const [tema, setTema] = useState(() => localStorage.getItem("prenoty-tema") || "chiaro");
   useEffect(() => { localStorage.setItem("prenoty-tema", tema); }, [tema]);
   const T = tema === "chiaro" ? {
-    bg: "#f4f3ff", card: "#ffffff", border: "#e0dcff", borderStrong: "#c4bdf8",
-    text: "#1e1b3a", textSoft: "#4a4580", textMuted: "#9b96c8",
-    accent: "#6c5ce7", accentSoft: "#ede9ff",
-    success: "#00b894", successSoft: "#e6faf6",
-    danger: "#c0392b", dangerSoft: "#fdecea",
-    warning: "#e17055", warningSoft: "#fff0ec",
-    hover: "#f0edff",
+    bg: "#f3f3f6", card: "#ffffff", border: "#e0dcff", borderStrong: "#cfc8f7",
+    text: "#1e1b3a", textSoft: "#7a748a", textMuted: "#9b96c8",
+    accent: "#6c5ce7", accentSoft: "rgba(108,92,231,0.12)",
+    success: "#00b894", successSoft: "rgba(0,184,148,0.14)",
+    danger: "#e5484d", dangerSoft: "rgba(229,72,77,0.12)",
+    warning: "#8a5a00", warningSoft: "rgba(249,202,36,0.28)",
+    hover: "rgba(108,92,231,0.06)",
   } : {
-    bg: "#12102a", card: "#1c1a35", border: "#2e2a52", borderStrong: "#3f3a6e",
-    text: "#f0eeff", textSoft: "#a29bfe", textMuted: "#6c6a9e",
-    accent: "#a29bfe", accentSoft: "#2a2550",
-    success: "#00cec9", successSoft: "#0a2020",
-    danger: "#e74c3c", dangerSoft: "#3a1a1a",
-    warning: "#fdcb6e", warningSoft: "#2a2010",
-    hover: "#252248",
+    bg: "#13112a", card: "#1a1730", border: "#2e2a52", borderStrong: "#3f3a6e",
+    text: "#f0eeff", textSoft: "#9b96c8", textMuted: "#7a748a",
+    accent: "#6c5ce7", accentSoft: "rgba(108,92,231,0.2)",
+    success: "#00b894", successSoft: "rgba(0,184,148,0.16)",
+    danger: "#e5484d", dangerSoft: "rgba(229,72,77,0.16)",
+    warning: "#f9ca24", warningSoft: "rgba(249,202,36,0.16)",
+    hover: "rgba(255,255,255,0.05)",
   };
 
   const [sezione, setSezione] = useState("panoramica");
@@ -328,8 +329,7 @@ export default function DashboardAdmin() {
     }}>
       {/* HEADER */}
       <header style={{
-        background: T.card,
-        borderBottom: `1px solid ${T.border}`,
+        background: T.bg,
         padding: "16px 24px",
         display: "flex",
         justifyContent: "space-between",
@@ -337,10 +337,9 @@ export default function DashboardAdmin() {
         position: "sticky",
         top: 0,
         zIndex: 100,
-        backgroundImage: `linear-gradient(135deg, ${T.accent}12 0%, ${T.card} 60%)`,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 38, height: 38, borderRadius: 10, background: `linear-gradient(135deg, ${T.accent}, ${T.accent}bb)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 38, height: 38, borderRadius: 10, background: T.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Shield size={18} color="#fff" />
           </div>
           <div>
@@ -417,31 +416,30 @@ export default function DashboardAdmin() {
 
       {/* TABS */}
       <div style={{
-        background: T.card,
-        borderBottom: `1px solid ${T.border}`,
-        padding: "0 24px",
+        background: T.bg,
+        padding: "4px 24px 12px",
         display: "flex",
-        gap: 4,
+        gap: 6,
         overflowX: "auto",
       }}>
         {[
           { k: "panoramica", lbl: "Panoramica" },
           { k: "saloni", lbl: `Saloni (${saloni.length})` },
           { k: "incassi", lbl: "Incassi" },
-          { k: "impostazioni", label: "Impostazioni" },
+          { k: "impostazioni", lbl: "Impostazioni" },
     { k: "moderazione", lbl: `Moderazione${recensioniSegnalate.length > 0 ? ` (${recensioniSegnalate.length})` : ""}` },
         ].map(t => (
           <button
             key={t.k}
             onClick={() => setSezione(t.k)}
             style={{
-              padding: "14px 18px",
+              padding: "8px 16px",
               fontSize: 14,
               fontFamily: "inherit",
-              background: "transparent",
-              color: sezione === t.k ? T.text : T.textSoft,
+              background: sezione === t.k ? T.accentSoft : "transparent",
+              color: sezione === t.k ? (tema === "chiaro" ? "#4a3cb5" : T.text) : T.textSoft,
               border: "none",
-              borderBottom: `2px solid ${sezione === t.k ? T.accent : "transparent"}`,
+              borderRadius: 999,
               cursor: "pointer",
               fontWeight: sezione === t.k ? 600 : 400,
               whiteSpace: "nowrap",
@@ -600,7 +598,7 @@ export default function DashboardAdmin() {
                     background: T.card,
                     color: T.text,
                     border: `1px solid ${T.border}`,
-                    borderRadius: 10,
+                    borderRadius: 12,
                     outline: "none",
                   }}
                 />
@@ -616,7 +614,7 @@ export default function DashboardAdmin() {
                   background: T.card,
                   color: T.text,
                   border: `1px solid ${T.border}`,
-                  borderRadius: 10,
+                  borderRadius: 12,
                   cursor: "pointer",
                 }}
               >
@@ -657,13 +655,13 @@ export default function DashboardAdmin() {
                   URL.revokeObjectURL(url);
                 }}
                 style={{
-                  padding: "10px 14px",
+                  padding: "10px 18px",
                   fontSize: 13,
                   fontFamily: "inherit",
-                  background: T.text,
-                  color: T.bg,
+                  background: T.accent,
+                  color: "#fff",
                   border: "none",
-                  borderRadius: 10,
+                  borderRadius: 999,
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
@@ -678,13 +676,14 @@ export default function DashboardAdmin() {
             <div style={{
               background: T.card,
               border: `1px solid ${T.border}`,
-              borderRadius: 14,
+              borderRadius: 16,
+              boxShadow: tema === "chiaro" ? "0 2px 8px rgba(108,92,231,0.08)" : "none",
               overflow: "hidden",
             }}>
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 720 }}>
                   <thead>
-                    <tr style={{ background: T.hover, fontSize: 11, color: T.textSoft, letterSpacing: 1, textTransform: "uppercase" }}>
+                    <tr style={{ background: "transparent", borderBottom: `1px solid ${T.border}`, fontSize: 11, color: T.textMuted, letterSpacing: 1, textTransform: "uppercase" }}>
                       <th style={th}>Salone</th>
                       <th style={th}>Stato</th>
                       <th style={th}>Piano</th>
@@ -725,7 +724,7 @@ export default function DashboardAdmin() {
                               padding: "4px 10px",
                               background: b.bg,
                               color: b.color,
-                              borderRadius: 8,
+                              borderRadius: 999,
                               fontSize: 12,
                               whiteSpace: "nowrap",
                             }}>
@@ -745,7 +744,7 @@ export default function DashboardAdmin() {
                             {s.pianoSpeciale && (
                               <div style={{ marginTop: 4, display: "inline-flex", alignItems: "center", gap: 5, background: T.successSoft, color: T.success, borderRadius: 20, padding: "4px 10px", fontSize: 12, fontWeight: 600 }}>
                                 <CheckCircle size={12} />
-                                {s.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${s.pianoSpeciale}`}
+                                {s.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${nomePiano(s.pianoSpeciale)}`}
                               </div>
                             )}
                           </td>
@@ -766,12 +765,12 @@ export default function DashboardAdmin() {
                             ) : s.pianoSpeciale ? (() => {
                               if (!s.provaScadeIl) return (
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: T.success, background: T.successSoft, borderRadius: 20, padding: "4px 10px" }}>
-                                  <CheckCircle size={12} /> {s.pianoSpeciale}
+                                  <CheckCircle size={12} /> {nomePiano(s.pianoSpeciale)}
                                 </span>
                               );
                               const giorni = Math.ceil((new Date(s.provaScadeIl) - new Date()) / (1000 * 60 * 60 * 24));
-                              const colore = giorni <= 0 ? T.danger : giorni <= 7 ? "#e67e22" : T.success;
-                              const bg = giorni <= 0 ? T.dangerSoft : giorni <= 7 ? "#fef3e2" : T.successSoft;
+                              const colore = giorni <= 0 ? T.danger : giorni <= 7 ? T.warning : T.success;
+                              const bg = giorni <= 0 ? T.dangerSoft : giorni <= 7 ? T.warningSoft : T.successSoft;
                               return (
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: colore, background: bg, borderRadius: 20, padding: "4px 10px" }}>
                                   <CheckCircle size={12} /> {giorni <= 0 ? "Scaduto" : `${giorni}gg`}
@@ -779,8 +778,8 @@ export default function DashboardAdmin() {
                               );
                             })() : s.provaScadeIl ? (() => {
                               const giorni = Math.ceil((new Date(s.provaScadeIl) - new Date()) / (1000 * 60 * 60 * 24));
-                              const colore = giorni <= 0 ? T.danger : giorni <= 2 ? "#c0392b" : giorni <= 6 ? "#e67e22" : T.success;
-                              const bg = giorni <= 0 ? T.dangerSoft : giorni <= 2 ? "#fdecea" : giorni <= 6 ? "#fef3e2" : T.successSoft;
+                              const colore = giorni <= 0 ? T.danger : giorni <= 2 ? T.danger : giorni <= 6 ? T.warning : T.success;
+                              const bg = giorni <= 0 ? T.dangerSoft : giorni <= 2 ? T.dangerSoft : giorni <= 6 ? T.warningSoft : T.successSoft;
                               const IconScad = giorni <= 0 ? AlertCircle : Clock;
                               return (
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: colore, background: bg, borderRadius: 20, padding: "4px 10px" }}>
@@ -828,7 +827,7 @@ export default function DashboardAdmin() {
                                     boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
                                     minWidth: 200,
                                     zIndex: 51,
-                                    borderRadius: 10,
+                                    borderRadius: 12,
                                   }}
                                 >
                                   {azioniSalone.map((az, i) => (
@@ -933,7 +932,7 @@ export default function DashboardAdmin() {
         {sezione === "impostazioni" && (
           <div style={{ maxWidth: 480 }}>
             <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 24, color: sezione === "impostazioni" ? "#1e1b3a" : "#fff" }}>Impostazioni Admin</h2>
-            <CambioPasswordAdmin />
+            <CambioPasswordAdmin T={T} />
           </div>
         )}
         {sezione === "moderazione" && (
@@ -1123,7 +1122,7 @@ export default function DashboardAdmin() {
             {/* Piano speciale badge */}
             {saloneScelto.pianoSpeciale && (
               <div style={{ background: "#1a3a1a", color: "#4caf50", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
-                🎁 Piano speciale: {saloneScelto.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${saloneScelto.pianoSpeciale}`}
+                🎁 Piano speciale: {saloneScelto.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${nomePiano(saloneScelto.pianoSpeciale)}`}
               </div>
             )}
 
@@ -1325,6 +1324,6 @@ const iconBtn = (T) => ({
   background: "transparent",
   color: T.text,
   border: `1px solid ${T.border}`,
-  borderRadius: 10,
+  borderRadius: 999,
   cursor: "pointer",
 });
