@@ -180,7 +180,7 @@ export default function DashboardAdmin() {
     // Calcola nuova data scadenza in base alla durata scelta
     let nuovaScadenza = null;
     if (durata !== "lifetime") {
-      const mesiMap = { "1mese": 1, "3mesi": 3, "6mesi": 6 };
+      const mesiMap = { "1mese": 1, "3mesi": 3, "6mesi": 6, "1anno": 12 };
       const mesi = mesiMap[durata] || 1;
       const data = new Date();
       data.setMonth(data.getMonth() + mesi);
@@ -1064,6 +1064,7 @@ export default function DashboardAdmin() {
                 { k: "1mese", lbl: "1 mese", sub: "Periodo aggiuntivo" },
                 { k: "3mesi", lbl: "3 mesi", sub: "Test esteso" },
                 { k: "6mesi", lbl: "6 mesi", sub: "Lancio in zona" },
+                { k: "1anno", lbl: "1 anno", sub: "Partner e collaborazioni" },
                 { k: "lifetime", lbl: "A vita", sub: "Mai più addebiti", evidenzia: true },
               ].map(opt => (
                 <button
@@ -1077,6 +1078,7 @@ export default function DashboardAdmin() {
                     fontFamily: "inherit",
                     cursor: "pointer",
                     textAlign: "left",
+                    ...(opt.evidenzia ? { gridColumn: "1 / -1" } : {}),
                   }}
                 >
                   <div style={{ fontSize: 14, fontWeight: opt.evidenzia ? 600 : 400, color: opt.evidenzia ? T.accent : T.text }}>{opt.lbl}</div>
