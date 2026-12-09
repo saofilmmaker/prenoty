@@ -1,7 +1,7 @@
 import React from 'react';
 import { useState, useEffect } from "react";
 import { supabaseAdmin as supabase } from "./supabase";
-import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircle, Clock, Search, Sun, Moon, Mail, Phone, Calendar, MoreVertical, Gift, Download, ArrowUpRight, ArrowDownRight, Shield, Bell, Star, MessageSquare, X, Trash2, LogOut } from "lucide-react";
+import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircle, Clock, Search, Sun, Moon, Mail, Phone, Calendar, MoreVertical, Gift, Lightbulb, Download, ArrowUpRight, ArrowDownRight, Shield, Bell, Star, MessageSquare, X, Trash2, LogOut } from "lucide-react";
 
 // =============================================================
 // DASHBOARD ADMIN — solo per il proprietario del SaaS (tu)
@@ -1072,8 +1072,8 @@ export default function DashboardAdmin() {
       {/* MODAL CONCEDI USO GRATIS */}
       {modalUsoGratis && (
         <div onClick={() => setModalUsoGratis(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 10000, padding: 20 }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 12, padding: "32px 28px", maxWidth: 500, width: "100%", fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", color: T.text }}>
-            <h3 style={{ fontSize: 22, fontWeight: 400, margin: "0 0 6px" }}>🎁 Concedi uso gratis</h3>
+          <div onClick={(e) => e.stopPropagation()} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 20, padding: "32px 28px", maxWidth: 500, boxShadow: "0 20px 60px rgba(19,17,42,0.25)", width: "100%", fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", color: T.text }}>
+            <h3 style={{ fontSize: 22, fontWeight: 600, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 36, height: 36, borderRadius: "50%", background: T.accent, display: "inline-flex", alignItems: "center", justifyContent: "center" }}><Gift size={18} color="#fff" /></span>Concedi uso gratis</h3>
             <p style={{ fontSize: 13, color: T.textSoft, margin: "0 0 20px" }}>
               <strong style={{ color: T.text }}>{modalUsoGratis.salone.nome}</strong> userà Prenoty senza addebiti per il periodo scelto.
             </p>
@@ -1091,7 +1091,8 @@ export default function DashboardAdmin() {
                   key={opt.k}
                   onClick={() => setModalUsoGratis({ ...modalUsoGratis, durata: opt.k })}
                   style={{
-                    padding: "12px",
+                    padding: "12px 14px",
+                    borderRadius: 14,
                     background: modalUsoGratis.durata === opt.k ? T.accentSoft : "transparent",
                     border: `${modalUsoGratis.durata === opt.k ? "2px" : "1px"} solid ${modalUsoGratis.durata === opt.k ? T.accent : T.border}`,
                     color: T.text,
@@ -1107,13 +1108,13 @@ export default function DashboardAdmin() {
               ))}
             </div>
 
-            <div style={{ padding: 12, background: T.accentSoft, border: `1px solid ${T.border}`, fontSize: 12, color: T.textSoft, lineHeight: 1.6, marginBottom: 20 }}>
-              💡 <strong style={{ color: T.text }}>Quando usarlo:</strong> tester (es. amici), partnership, lanci promozionali, ringraziamenti per casi speciali.
+            <div style={{ padding: "12px 14px", borderRadius: 14, background: T.accentSoft, border: `1px solid ${T.border}`, fontSize: 12, color: T.textSoft, lineHeight: 1.6, marginBottom: 20 }}>
+              <Lightbulb size={14} color={T.accent} style={{ marginRight: 6, verticalAlign: "-2px" }} /><strong style={{ color: T.text }}>Quando usarlo:</strong> tester (es. amici), partnership, lanci promozionali, ringraziamenti per casi speciali.
             </div>
 
             <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={() => setModalUsoGratis(null)} style={{ flex: 1, padding: 12, background: "transparent", border: `1px solid ${T.border}`, color: T.textSoft, fontFamily: "inherit", fontSize: 13, letterSpacing: "0.15em", cursor: "pointer" }}>ANNULLA</button>
-              <button onClick={concediUsoGratis} style={{ flex: 1, padding: 12, background: T.accent, border: "none", color: "#fff", fontFamily: "inherit", fontSize: 13, letterSpacing: "0.15em", cursor: "pointer" }}>CONCEDI</button>
+              <button onClick={() => setModalUsoGratis(null)} style={{ flex: 1, padding: 12, borderRadius: 999, background: "transparent", border: `1px solid ${T.border}`, color: T.textSoft, fontFamily: "inherit", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", cursor: "pointer" }}>ANNULLA</button>
+              <button onClick={concediUsoGratis} style={{ flex: 1, padding: 12, borderRadius: 999, background: T.accent, border: "none", color: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", cursor: "pointer" }}>CONCEDI</button>
             </div>
           </div>
         </div>
