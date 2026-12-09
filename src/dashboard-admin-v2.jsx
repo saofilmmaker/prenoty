@@ -1,7 +1,7 @@
 import React from 'react';
 import { useState, useEffect } from "react";
 import { supabaseAdmin as supabase } from "./supabase";
-import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircle, Clock, Search, Sun, Moon, Mail, Phone, Calendar, MoreVertical, Download, ArrowUpRight, ArrowDownRight, Shield, Bell, Star, MessageSquare, X, Trash2, LogOut } from "lucide-react";
+import { Users, Euro, TrendingUp, TrendingDown, AlertCircle, CheckCircle, XCircle, Clock, Search, Sun, Moon, Mail, Phone, Calendar, MoreVertical, Gift, Download, ArrowUpRight, ArrowDownRight, Shield, Bell, Star, MessageSquare, X, Trash2, LogOut } from "lucide-react";
 
 // =============================================================
 // DASHBOARD ADMIN — solo per il proprietario del SaaS (tu)
@@ -1142,8 +1142,8 @@ export default function DashboardAdmin() {
 
             {/* Piano speciale badge */}
             {saloneScelto.pianoSpeciale && (
-              <div style={{ background: "#1a3a1a", color: "#4caf50", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
-                🎁 Piano speciale: {saloneScelto.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${nomePiano(saloneScelto.pianoSpeciale)}`}
+              <div style={{ background: T.success, color: "#fff", borderRadius: 999, padding: "8px 14px", fontSize: 13, fontWeight: 600, marginBottom: 16, display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <Gift size={16} color="#fff" /> Piano speciale: {saloneScelto.pianoSpeciale === "lifetime" ? "Gratis a vita" : `Gratis ${nomePiano(saloneScelto.pianoSpeciale)}`}
               </div>
             )}
 
