@@ -12,15 +12,15 @@ export default function BloccoAbbonamento() {
   const [sospeso, setSospeso] = useState(false);
 
   const T = tema === "chiaro" ? {
-    bg: "#f4f3ff", card: "#ffffff", border: "#e0dcff",
-    text: "#1e1b3a", textSoft: "#4a4580", textMuted: "#9b96c8",
-    accent: "#6c5ce7", accentSoft: "#ede9ff",
-    green: "#00b894", greenSoft: "#e6faf6",
+    bg: "#f3f3f6", card: "#ffffff", border: "#e0dcff",
+    text: "#1e1b3a", textSoft: "#7a748a", textMuted: "#9b96c8",
+    accent: "#6c5ce7", accentSoft: "rgba(108,92,231,0.12)",
+    titoloBox: "#4a3cb5", btnAiuto: "#4a3cb5",
   } : {
-    bg: "#12102a", card: "#1c1a35", border: "#2e2a52",
-    text: "#f0eeff", textSoft: "#a29bfe", textMuted: "#6c6a9e",
-    accent: "#a29bfe", accentSoft: "#2a2550",
-    green: "#00cec9", greenSoft: "#0d2e2c",
+    bg: "#13112a", card: "#1a1730", border: "#2e2a52",
+    text: "#f0eeff", textSoft: "#9b96c8", textMuted: "#7a748a",
+    accent: "#6c5ce7", accentSoft: "rgba(108,92,231,0.2)",
+    titoloBox: "#f0eeff", btnAiuto: "#9b96c8",
   };
 
   useEffect(() => {
@@ -79,17 +79,16 @@ export default function BloccoAbbonamento() {
       {/* HEADER */}
       <header style={{
         padding: "20px 24px",
-        borderBottom: `1px solid ${T.border}`,
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        background: T.card,
+        background: "transparent",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {logoS ? (
             <img src={logoS} alt="Logo" style={{ width: 44, height: 44, objectFit: "cover", borderRadius: 12, flexShrink: 0 }} />
           ) : (
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${T.accent}, ${T.accent}99)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: T.accent, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <Scissors size={20} color="#fff" />
             </div>
           )}
@@ -115,10 +114,10 @@ export default function BloccoAbbonamento() {
           width: "100%",
           background: T.card,
           border: `1px solid ${T.border}`,
-          borderRadius: 20,
-          padding: "48px 36px",
+          borderRadius: 16,
+          padding: "44px 32px",
           textAlign: "center",
-          boxShadow: tema === "chiaro" ? "0 4px 32px rgba(108,92,231,0.08)" : "0 4px 32px rgba(0,0,0,0.3)",
+          boxShadow: tema === "chiaro" ? "0 2px 8px rgba(108,92,231,0.08)" : "0 4px 32px rgba(0,0,0,0.3)",
         }}>
           {/* Icona */}
           <div style={{
@@ -142,21 +141,22 @@ export default function BloccoAbbonamento() {
 
           {/* Box prezzo */}
           {!sospeso && <div style={{
-            background: "linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)",
+            background: T.accentSoft,
+            border: `1px solid ${T.border}`,
             borderRadius: 16,
             padding: "24px 20px",
             marginBottom: 24,
             textAlign: "left",
-            color: "#fff",
+            color: T.text,
           }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, opacity: 0.8, marginBottom: 12 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: T.titoloBox, marginBottom: 12 }}>
               ✦ PIANO PRENOTY — ACCESSO COMPLETO
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 48, fontWeight: 800, lineHeight: 1 }}>€299</span>
-              <span style={{ fontSize: 14, opacity: 0.85 }}>pagamento unico</span>
+              <span style={{ fontSize: 14, color: T.textSoft }}>pagamento unico</span>
             </div>
-            <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 16 }}>
+            <div style={{ fontSize: 12, color: T.textSoft, marginBottom: 16 }}>
               Prezzo di lancio · riservato ai primi 100 professionisti
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -168,7 +168,7 @@ export default function BloccoAbbonamento() {
                 "Supporto prioritario ✦",
               ].map((v, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
-                  <CheckCircle size={15} color="#a8f5c8" style={{ flexShrink: 0 }} />
+                  <CheckCircle size={15} color={T.accent} style={{ flexShrink: 0 }} />
                   <span>{v}</span>
                 </div>
               ))}
@@ -185,10 +185,10 @@ export default function BloccoAbbonamento() {
               fontSize: 16,
               fontFamily: "inherit",
               fontWeight: 700,
-              background: inCaricamento ? "#ccc" : "linear-gradient(135deg, #00b894, #00cec9)",
+              background: inCaricamento ? "#9b96c8" : "#6c5ce7",
               color: "#fff",
               border: "none",
-              borderRadius: 14,
+              borderRadius: 999,
               cursor: inCaricamento ? "wait" : "pointer",
               letterSpacing: 0.3,
               transition: "opacity 0.2s",
@@ -206,9 +206,9 @@ export default function BloccoAbbonamento() {
               fontSize: 14,
               fontFamily: "inherit",
               background: "transparent",
-              color: T.textSoft,
+              color: T.btnAiuto,
               border: `1px solid ${T.border}`,
-              borderRadius: 14,
+              borderRadius: 999,
               cursor: "pointer",
               display: "flex",
               justifyContent: "center",
@@ -230,8 +230,7 @@ export default function BloccoAbbonamento() {
       {/* FOOTER */}
       <footer style={{
         padding: "16px 24px",
-        borderTop: `1px solid ${T.border}`,
-        background: T.card,
+        background: "transparent",
         textAlign: "center",
         fontSize: 12,
         color: T.textMuted,
@@ -253,6 +252,6 @@ const iconBtn = (T) => ({
   background: "transparent",
   color: T.text,
   border: `1px solid ${T.border}`,
-  borderRadius: 10,
+  borderRadius: 999,
   cursor: "pointer",
 });
