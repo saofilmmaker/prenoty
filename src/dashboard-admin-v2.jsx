@@ -57,6 +57,9 @@ function CambioPasswordAdmin({ T }) {
   );
 }
 
+// Solo per la visualizzazione: 2026-12-07 -> 07/12/2026
+const dataIt = (d) => (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d)) ? d.slice(0, 10).split("-").reverse().join("/") : d;
+
 export default function DashboardAdmin() {
   const [tema, setTema] = useState(() => localStorage.getItem("prenoty-tema") || "chiaro");
   useEffect(() => { localStorage.setItem("prenoty-tema", tema); }, [tema]);
@@ -564,7 +567,7 @@ export default function DashboardAdmin() {
                       <div>
                         <div style={{ fontSize: 15, marginBottom: 2 }}>{s.nome}</div>
                         <div style={{ fontSize: 12, color: T.textSoft }}>
-                          {s.citta} · iscritto il {s.iscritto}
+                          {s.citta} · iscritto il {dataIt(s.iscritto)}
                         </div>
                       </div>
                       <div style={{
@@ -769,7 +772,7 @@ export default function DashboardAdmin() {
                               </div>
                             )}
                           </td>
-                          <td style={{ ...td, fontSize: 13, color: T.textSoft }}>{s.iscritto}</td>
+                          <td style={{ ...td, fontSize: 13, color: T.textSoft }}>{dataIt(s.iscritto)}</td>
                           <td style={td}>
                             <span style={{ fontWeight: 500 }}>{s.prenotazioni}</span>
                             <span style={{ fontSize: 11, color: T.textMuted, marginLeft: 4 }}>tot.</span>
@@ -935,7 +938,7 @@ export default function DashboardAdmin() {
                   <div>
                     <div style={{ fontSize: 14, marginBottom: 2 }}>{s.nome}</div>
                     <div style={{ fontSize: 12, color: T.textSoft }}>
-                      {s.ultimoPagamento} · prossimo rinnovo {s.prossimoRinnovo || "—"}
+                      {s.ultimoPagamento} · prossimo rinnovo {dataIt(s.prossimoRinnovo) || "—"}
                     </div>
                   </div>
                   <div style={{ fontSize: 16, color: T.accent, fontWeight: 500 }}>
@@ -1167,8 +1170,8 @@ export default function DashboardAdmin() {
               {[
                 { lbl: "Stato", val: badgeStato(saloneScelto.stato).lbl },
                 { lbl: "Piano", val: pianoLabel(saloneScelto) },
-                { lbl: "Iscritto il", val: saloneScelto.iscritto },
-                { lbl: "Prossimo rinnovo", val: saloneScelto.prossimoRinnovo || "—" },
+                { lbl: "Iscritto il", val: dataIt(saloneScelto.iscritto) },
+                { lbl: "Prossimo rinnovo", val: dataIt(saloneScelto.prossimoRinnovo) || "—" },
                 { lbl: "Prenotazioni totali", val: saloneScelto.prenotazioni },
               ].map(({ lbl, val }) => (
                 <div key={lbl} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 6 }}>
