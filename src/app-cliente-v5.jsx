@@ -970,7 +970,7 @@ export default function AppCliente() {
                           <span style={{ textDecoration: "underline dashed", textDecorationColor: T.accent, textUnderlineOffset: 4 }}>{salone.indirizzo}</span>
                         </a>
                       )}
-                      {st && (
+                      {st && st.etichetta !== "In ferie" && (
                         <div className="flex items-center gap-2.5">
                           <Clock className="w-[18px] h-[18px] flex-shrink-0" style={{ color: T.accent }} />
                           <span>
