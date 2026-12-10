@@ -976,7 +976,7 @@ export default function AppCliente() {
             {/* GALLERIA (se attivata e ci sono foto) */}
             {salone.mostraGalleria && salone.galleria.length > 0 && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>GALLERIA</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Galleria</div>
                 <div className="grid grid-cols-3 gap-2">
                   {(tutteLeGalleria ? salone.galleria : salone.galleria.slice(0, 6)).map((foto, i) => {
                     const fotoUrl = typeof foto === "string" ? foto : foto.url;
@@ -1076,7 +1076,7 @@ export default function AppCliente() {
 
             {/* SERVIZI (anteprima rapida) */}
             <div>
-              <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>I NOSTRI SERVIZI</div>
+              <div className="text-base font-medium mb-3" style={{ color: T.text }}>I nostri servizi</div>
               <div className="space-y-2">
                 {servizi.slice(0, 4).map(s => (
                   <div
@@ -1107,7 +1107,7 @@ export default function AppCliente() {
             {/* TEAM */}
             {staff.filter(s => s.id !== 0).length > 0 && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>TEAM</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Team</div>
                 <div className="grid grid-cols-3 gap-2">
                   {staff.filter(s => s.id !== 0).map(s => (
                     <div
@@ -1138,7 +1138,7 @@ export default function AppCliente() {
 
             {/* CONTATTI */}
             <div>
-              <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>CONTATTI</div>
+              <div className="text-base font-medium mb-3" style={{ color: T.text }}>Contatti</div>
               <div className="space-y-2">
                 {salone.telefono && (
                   <a href={`tel:${salone.telefono}`} className="py-3 px-4 flex items-center gap-3 transition hover:opacity-80" style={vetroCard}>
@@ -1164,7 +1164,7 @@ export default function AppCliente() {
             {/* SOCIAL (se attivati — senza icona sito che è già in Contatti) */}
             {salone.mostraSocial && (salone.social?.instagram || salone.social?.facebook || salone.social?.tiktok) && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>SOCIAL</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Social</div>
                 <div className="flex gap-3 justify-center">
                   {salone.social.instagram && (
                     <a href={salone.social.instagram} target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center transition hover:opacity-70" style={{ ...vetroCard, borderRadius: "50%", color: T.text }}>
@@ -1187,7 +1187,7 @@ export default function AppCliente() {
 
             {salone.mostraMappa && salone.indirizzo && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>DOVE SIAMO</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Dove siamo</div>
                 <div className="overflow-hidden" style={vetroCard}>
                   <div className="aspect-video w-full bg-gray-100 relative">
                     {mapCoords ? (
@@ -1224,7 +1224,7 @@ export default function AppCliente() {
             {/* RECENSIONI (se attivate) */}
             {salone.mostraRecensioni && recensioni.length > 0 && (
               <div>
-                <div className="text-lg font-bold mb-3" style={{ color: T.text }}>Recensioni</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Recensioni</div>
                 <div className="p-4 mb-3 flex items-center gap-4" style={vetroCard}>
                   <div className="shrink-0">
                     <div style={{ fontSize: 52, lineHeight: 1, fontWeight: 500, color: T.text }}>{String(mediaStelle).replace(".", ",")}</div>
@@ -1264,7 +1264,7 @@ export default function AppCliente() {
                             <Star
                               key={n}
                               className="w-3 h-3"
-                              style={{ fill: n <= r.stelle ? T.accent : "transparent", color: T.accent }}
+                              style={{ fill: n <= r.stelle ? "#f9ca24" : "transparent", color: "#f9ca24" }}
                             />
                           ))}
                         </div>
@@ -1303,7 +1303,7 @@ export default function AppCliente() {
 
             {salone.mostraRecensioni && recensioni.length === 0 && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>RECENSIONI</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Recensioni</div>
                 <div className="p-6 text-center" style={vetroCard}>
                   <Star className="w-6 h-6 mx-auto mb-2" style={{ color: T.textMuted }} />
                   <p className="text-sm" style={{ color: T.textSoft }}>Nessuna recensione ancora. Sii il primo a lasciarne una!</p>
@@ -1321,7 +1321,7 @@ export default function AppCliente() {
             {/* ORARI (se attivati) */}
             {salone.mostraOrari && (
               <div>
-                <div className="text-xs tracking-widest mb-3" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>ORARI DI APERTURA</div>
+                <div className="text-base font-medium mb-3" style={{ color: T.text }}>Orari di apertura</div>
                 <div className="p-4" style={vetroCard}>
                   {["lun","mar","mer","gio","ven","sab","dom"].map((giorno) => {
                     const orario = salone.orari?.[giorno] || "Chiuso";
