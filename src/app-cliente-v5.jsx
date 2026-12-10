@@ -967,7 +967,7 @@ export default function AppCliente() {
                           style={{ color: "inherit", textDecoration: "none" }}
                         >
                           <MapPin className="w-[18px] h-[18px] flex-shrink-0" style={{ color: T.accent }} />
-                          <span style={{ textDecoration: "underline", textDecorationColor: T.accent, textUnderlineOffset: 4 }}>{salone.indirizzo}</span>
+                          <span style={{ textDecoration: "underline dashed", textDecorationColor: T.accent, textUnderlineOffset: 4 }}>{salone.indirizzo}</span>
                         </a>
                       )}
                       {st && (
