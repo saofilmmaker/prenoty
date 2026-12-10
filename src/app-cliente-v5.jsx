@@ -417,6 +417,62 @@ export default function AppCliente() {
     return salone.chiusureTemporanee.filter(c => c.giorno === ds);
   };
 
+  // Stato di apertura "adesso" (ora italiana): aperto / chiuso e quando apre o chiude.
+  // Tiene conto di fasce multiple, aperture straordinarie, chiusure temporanee e ferie.
+  const statoApertura = () => {
+    if (!salone.orari) return null;
+    const p = Object.fromEntries(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const adesso = Number(p.hour) * 60 + Number(p.minute);
+    const oggiRoma = new Date(Number(p.year), Number(p.month) - 1, Number(p.day), 12);
+    const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    const nomiGiorno = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+    const nomiMese = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    const fasceDelGiorno = (g) => {
+      if (isGiornoInFerie(g)) return [];
+      const sp = aperturaStraordinaria(g);
+      const orarioGiorno = sp ? (sp.orario || `${sp.dalle}-${sp.alle}`) : salone.orari[chiavi[g.getDay()]];
+      if (!orarioGiorno || orarioGiorno === "Chiuso") return [];
+      let pezzi = [];
+      for (const f of orarioGiorno.trim().split(" ")) {
+        const [i, e] = f.split("-");
+        if (!i || !e) continue;
+        const a = toMin(i), b = toMin(e);
+        if (isNaN(a) || isNaN(b) || b <= a) continue;
+        pezzi.push([a, b]);
+      }
+      for (const c of chiusureDelGiorno(g)) {
+        const cd = toMin(c.dalle), ca = toMin(c.alle);
+        if (isNaN(cd) || isNaN(ca)) continue;
+        pezzi = pezzi.flatMap(([a, b]) => {
+          if (ca <= a || cd >= b) return [[a, b]];
+          const r = [];
+          if (cd > a) r.push([a, cd]);
+          if (ca < b) r.push([ca, b]);
+          return r;
+        });
+      }
+      return pezzi;
+    };
+    const fasceOggi = fasceDelGiorno(oggiRoma);
+    const dentro = fasceOggi.find(([a, b]) => adesso >= a && adesso < b);
+    if (dentro) return { tipo: "aperto", etichetta: "Aperto ora", testo: `chiude alle ${hhmm(dentro[1])}` };
+    const prossima = fasceOggi.find(([a]) => a > adesso);
+    if (prossima) return { tipo: "chiuso", etichetta: "Chiuso", testo: prossima === fasceOggi[0] ? `apre oggi alle ${hhmm(prossima[0])}` : `riapre alle ${hhmm(prossima[0])}` };
+    const inFerie = isGiornoInFerie(oggiRoma);
+    const etichetta = inFerie ? "In ferie" : (fasceOggi.length === 0 ? "Chiuso oggi" : "Chiuso");
+    for (let n = 1; n <= 60; n++) {
+      const g = new Date(oggiRoma);
+      g.setDate(oggiRoma.getDate() + n);
+      const f = fasceDelGiorno(g);
+      if (f.length) {
+        const quando = n === 1 ? "domani" : n <= 6 ? nomiGiorno[g.getDay()] : `il ${g.getDate()} ${nomiMese[g.getMonth()]}`;
+        return { tipo: "chiuso", etichetta, testo: `riapre ${quando} alle ${hhmm(f[0][0])}` };
+      }
+    }
+    return { tipo: "chiuso", etichetta, testo: null };
+  };
+
   const isSlotInChiusura = (slot, chiusure) => {
     const [sh, sm] = slot.split(":").map(Number);
     const slotMin = sh * 60 + sm;
@@ -896,6 +952,36 @@ export default function AppCliente() {
                 <p className="max-w-md mx-auto leading-relaxed text-sm" style={{ color: T.textSoft }}>
                   {salone.descrizione}
                 </p>
+
+                {/* Indirizzo e orario di oggi, in tempo reale */}
+                {(salone.indirizzo || salone.mostraOrari) && (() => {
+                  const st = salone.mostraOrari ? statoApertura() : null;
+                  return (
+                    <div className="mt-4 flex flex-col items-center gap-2 text-sm" style={{ color: T.text }}>
+                      {salone.indirizzo && (
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salone.indirizzo)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2.5 text-center"
+                          style={{ color: "inherit", textDecoration: "none" }}
+                        >
+                          <MapPin className="w-[18px] h-[18px] flex-shrink-0" style={{ color: T.accent }} />
+                          <span>{salone.indirizzo}</span>
+                        </a>
+                      )}
+                      {st && (
+                        <div className="flex items-center gap-2.5">
+                          <Clock className="w-[18px] h-[18px] flex-shrink-0" style={{ color: T.accent }} />
+                          <span>
+                            <span className="font-medium" style={{ color: st.tipo === "aperto" ? "#00b894" : "#e5484d" }}>{st.etichetta}</span>
+                            {st.testo && <span> · {st.testo}</span>}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Banner ferie — visibile solo finché la data di fine ferie non è passata */}
                 {salone.ferieAttive && salone.ferieDal && salone.ferieAl && new Date(new Date(salone.ferieAl).setHours(23,59,59,999)) >= new Date() && (() => {
