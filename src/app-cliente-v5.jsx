@@ -321,6 +321,8 @@ export default function AppCliente() {
   // RECENSIONI
   const [recensioni, setRecensioni] = useState([]);
   const [mostraTutteRecensioni, setMostraTutteRecensioni] = useState(false);
+  const [filtroStelle, setFiltroStelle] = useState(null);
+  const recensioniMostrate = filtroStelle ? recensioni.filter(r => r.stelle === filtroStelle) : recensioni;
   const mediaStelle = recensioni.length > 0
     ? (recensioni.reduce((s, r) => s + r.stelle, 0) / recensioni.length).toFixed(1) : 0;
 
@@ -1329,19 +1331,32 @@ export default function AppCliente() {
                     {[5, 4, 3, 2, 1].map(n => {
                       const quante = recensioni.filter(r => r.stelle === n).length;
                       return (
-                        <div key={n} className="flex items-center gap-2 text-xs my-1" style={{ color: T.textSoft }}>
+                        <button
+                          type="button"
+                          key={n}
+                          disabled={quante === 0}
+                          onClick={() => { setFiltroStelle(filtroStelle === n ? null : n); setMostraTutteRecensioni(false); }}
+                          className="flex items-center gap-2 text-xs w-full my-0.5 px-1.5 py-1"
+                          style={{ color: T.textSoft, borderRadius: 8, backgroundColor: filtroStelle === n ? (tema === "chiaro" ? "rgba(108,92,231,.12)" : "rgba(162,155,254,.2)") : "transparent", cursor: quante === 0 ? "default" : "pointer", opacity: quante === 0 ? 0.7 : 1 }}
+                        >
                           <span style={{ width: 10, textAlign: "right" }}>{n}</span>
                           <div className="flex-1 overflow-hidden" style={{ height: 6, borderRadius: 999, backgroundColor: tema === "chiaro" ? "#e0dcff" : "rgba(162,155,254,.2)" }}>
                             <div style={{ height: "100%", width: `${(quante / recensioni.length) * 100}%`, backgroundColor: "#f9ca24", borderRadius: 999 }} />
                           </div>
                           <span style={{ width: 14, textAlign: "right" }}>{quante}</span>
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
                 </div>
+                {filtroStelle && (
+                  <div className="flex items-center justify-between text-xs mb-3 px-1" style={{ color: T.textSoft }}>
+                    <span>{recensioniMostrate.length} {recensioniMostrate.length === 1 ? "recensione" : "recensioni"} da {filtroStelle} {filtroStelle === 1 ? "stella" : "stelle"}</span>
+                    <button type="button" onClick={() => { setFiltroStelle(null); setMostraTutteRecensioni(false); }} style={{ color: T.accent, fontWeight: 500 }}>Mostra tutte</button>
+                  </div>
+                )}
                 <div className="space-y-3">
-                  {recensioni.slice(0, mostraTutteRecensioni ? recensioni.length : 3).map(r => (
+                  {recensioniMostrate.slice(0, mostraTutteRecensioni ? recensioniMostrate.length : 3).map(r => (
                     <div key={r.id} className="p-4" style={vetroCard}>
                       <div className="flex items-center justify-between mb-2">
                         <div className="text-sm">{r.nome}</div>
@@ -1366,7 +1381,7 @@ export default function AppCliente() {
                     </div>
                   ))}
                 </div>
-                {recensioni.length > 3 && (
+                {recensioniMostrate.length > 3 && (
                   <button
                     onClick={() => setMostraTutteRecensioni(v => !v)}
                     className="w-full mt-3 py-3 tracking-widest text-xs transition flex items-center justify-center gap-2"
@@ -1374,7 +1389,7 @@ export default function AppCliente() {
                   >
                     {mostraTutteRecensioni
                       ? "▲ MOSTRA MENO"
-                      : `▼ VEDI TUTTE LE ${recensioni.length} RECENSIONI`}
+                      : `▼ VEDI TUTTE LE ${recensioniMostrate.length} RECENSIONI`}
                   </button>
                 )}
                 <button
