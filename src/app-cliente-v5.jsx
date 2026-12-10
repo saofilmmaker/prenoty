@@ -1328,6 +1328,7 @@ export default function AppCliente() {
                     <div className="text-xs mt-1.5" style={{ color: T.textMuted }}>{recensioni.length} recensioni</div>
                   </div>
                   <div className="flex-1">
+                    <div className="text-xs mb-1 px-1.5" style={{ color: T.textMuted }}>Tocca una riga per filtrare</div>
                     {[5, 4, 3, 2, 1].map(n => {
                       const quante = recensioni.filter(r => r.stelle === n).length;
                       return (
@@ -1336,11 +1337,11 @@ export default function AppCliente() {
                           key={n}
                           disabled={quante === 0}
                           onClick={() => { setFiltroStelle(filtroStelle === n ? null : n); setMostraTutteRecensioni(false); }}
-                          className="flex items-center gap-2 text-xs w-full my-0.5 px-1.5 py-1"
+                          className="flex items-center gap-2 text-xs w-full my-0.5 px-1.5 py-1.5"
                           style={{ color: T.textSoft, borderRadius: 8, backgroundColor: filtroStelle === n ? (tema === "chiaro" ? "rgba(108,92,231,.12)" : "rgba(162,155,254,.2)") : "transparent", cursor: quante === 0 ? "default" : "pointer", opacity: quante === 0 ? 0.7 : 1 }}
                         >
                           <span style={{ width: 10, textAlign: "right" }}>{n}</span>
-                          <div className="flex-1 overflow-hidden" style={{ height: 6, borderRadius: 999, backgroundColor: tema === "chiaro" ? "#e0dcff" : "rgba(162,155,254,.2)" }}>
+                          <div className="flex-1 overflow-hidden" style={{ height: 8, borderRadius: 999, backgroundColor: tema === "chiaro" ? "#e0dcff" : "rgba(162,155,254,.2)" }}>
                             <div style={{ height: "100%", width: `${(quante / recensioni.length) * 100}%`, backgroundColor: "#f9ca24", borderRadius: 999 }} />
                           </div>
                           <span style={{ width: 14, textAlign: "right" }}>{quante}</span>
