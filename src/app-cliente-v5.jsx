@@ -949,7 +949,7 @@ export default function AppCliente() {
                   </div>
                 )}
 
-                <p className="max-w-md mx-auto leading-relaxed text-sm" style={{ color: T.textSoft }}>
+                <p className="leading-relaxed text-sm text-left" style={{ color: T.textSoft }}>
                   {salone.descrizione}
                 </p>
 
@@ -957,16 +957,16 @@ export default function AppCliente() {
                 {(salone.indirizzo || salone.mostraOrari) && (() => {
                   const st = salone.mostraOrari ? statoApertura() : null;
                   return (
-                    <div className="mt-4 flex flex-col items-center gap-2 text-sm" style={{ color: T.text }}>
+                    <div className="mt-4 flex flex-col items-start gap-2 text-sm text-left" style={{ color: T.text }}>
                       {salone.indirizzo && (
                         <a
                           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salone.indirizzo)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 text-center"
+                          className="flex items-start gap-2.5"
                           style={{ color: "inherit", textDecoration: "none" }}
                         >
-                          <MapPin className="w-[18px] h-[18px] flex-shrink-0" style={{ color: T.accent }} />
+                          <MapPin className="w-[18px] h-[18px] flex-shrink-0 mt-px" style={{ color: T.accent }} />
                           <span style={{ textDecoration: "underline dashed", textDecorationColor: T.accent, textUnderlineOffset: 4 }}>{salone.indirizzo}</span>
                         </a>
                       )}
