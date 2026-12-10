@@ -1224,11 +1224,34 @@ export default function AppCliente() {
             {/* RECENSIONI (se attivate) */}
             {salone.mostraRecensioni && recensioni.length > 0 && (
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="text-xs tracking-widest" style={{ color: T.textMuted, letterSpacing: "0.2em" }}>RECENSIONI</div>
-                  <div className="flex items-center gap-1 text-xs" style={{ color: T.textSoft }}>
-                    <Star className="w-3 h-3" style={{ fill: T.accent, color: T.accent }} />
-                    {mediaStelle} · {recensioni.length}
+                <div className="text-lg font-bold mb-3" style={{ color: T.text }}>Recensioni</div>
+                <div className="p-4 mb-3 flex items-center gap-4" style={vetroCard}>
+                  <div className="shrink-0">
+                    <div style={{ fontSize: 52, lineHeight: 1, fontWeight: 500, color: T.text }}>{String(mediaStelle).replace(".", ",")}</div>
+                    <div className="flex mt-2">
+                      {[1, 2, 3, 4, 5].map(n => (
+                        <Star
+                          key={n}
+                          className="w-5 h-5"
+                          style={{ fill: n <= Math.round(parseFloat(mediaStelle)) ? "#f9ca24" : "transparent", color: "#f9ca24" }}
+                        />
+                      ))}
+                    </div>
+                    <div className="text-xs mt-1.5" style={{ color: T.textMuted }}>{recensioni.length} recensioni</div>
+                  </div>
+                  <div className="flex-1">
+                    {[5, 4, 3, 2, 1].map(n => {
+                      const quante = recensioni.filter(r => r.stelle === n).length;
+                      return (
+                        <div key={n} className="flex items-center gap-2 text-xs my-1" style={{ color: T.textSoft }}>
+                          <span style={{ width: 10, textAlign: "right" }}>{n}</span>
+                          <div className="flex-1 overflow-hidden" style={{ height: 6, borderRadius: 999, backgroundColor: tema === "chiaro" ? "#e0dcff" : "rgba(162,155,254,.2)" }}>
+                            <div style={{ height: "100%", width: `${(quante / recensioni.length) * 100}%`, backgroundColor: "#f9ca24", borderRadius: 999 }} />
+                          </div>
+                          <span style={{ width: 14, textAlign: "right" }}>{quante}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
                 <div className="space-y-3">
