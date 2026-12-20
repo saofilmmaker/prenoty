@@ -441,11 +441,13 @@ useEffect(() => {
       setUserId(userId);
 
       // Carica dati salone
-      const { data: saloneDb } = await supabase
+      const { data: saloneDb, error: errSalone } = await supabase
         .from("saloni")
         .select("*")
         .eq("user_id", userId)
         .maybeSingle();
+      // Se la lettura e' fallita non si crea un salone nuovo (creerebbe un doppione vuoto)
+      if (errSalone) return;
 
       // Segreti dalla tabella protetta (se esiste), altrimenti dai vecchi campi
       let segreti = null;
