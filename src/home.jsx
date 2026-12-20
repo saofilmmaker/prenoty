@@ -343,7 +343,7 @@ function FeatCarousel({stacked=false}){
 function IPhone(){
   return(
     <div style={{position:"relative",width:280,height:502,flexShrink:0}}>
-      <img src="/Iphone17neroconombra.png" alt="iPhone mockup"
+      <img src="/Iphone17neroconombra.webp" alt="iPhone mockup"
         style={{width:"100%",height:"100%",display:"block",pointerEvents:"none"}}
       />
     </div>
@@ -725,30 +725,30 @@ function CookieBanner(){
 
 const HERO_SLIDES = [
   {
-    src: "/hero-woman.png",
-    mobileSrc: "/MOBILE/hero-womanmobile.png",
+    src: "/hero-woman.webp",
+    mobileSrc: "/MOBILE/hero-womanmobile.webp",
     pos: "center top",
     notifica: { testo: "Appuntamento confermato", sub: "Oggi alle 11:30 · Colorazione", side: "right" },
   },
   {
-    src: "/hero-mancellNEW.png",
-    mobileSrc: "/MOBILE/hero-mancellmobileNEW.png",
+    src: "/hero-mancellNEW.webp",
+    mobileSrc: "/MOBILE/hero-mancellmobileNEW.webp",
     pos: "center 100%",
     notifica: { testo: "Appuntamento confermato", sub: "Domani alle 10:00 · Taglio", side: "left" },
   },
   {
-    src: "/hero-woman2NEW.png",
-    mobileSrc: "/MOBILE/hero-woman2mobileNEW.png",
+    src: "/hero-woman2NEW.webp",
+    mobileSrc: "/MOBILE/hero-woman2mobileNEW.webp",
     pos: "center 100%",
   },
   {
-    src: "/hero-man2NEW.png",
-    mobileSrc: "/MOBILE/hero-man2mobileNEW.png",
+    src: "/hero-man2NEW.webp",
+    mobileSrc: "/MOBILE/hero-man2mobileNEW.webp",
     pos: "center 100%",
   },
   {
-    src: "/hero-woman3NEW.png",
-    mobileSrc: "/MOBILE/hero-woman3mobileNEW.png",
+    src: "/hero-woman3NEW.webp",
+    mobileSrc: "/MOBILE/hero-woman3mobileNEW.webp",
     pos: "center 100%",
   },
 ];
@@ -1390,7 +1390,7 @@ export default function Home(){
             <div className="hero-photo-panel" style={{position:"relative"}}>
               {/* Placeholder invisibile per mantenere le dimensioni originali */}
               <img
-                src="/hero-woman.png"
+                src="/hero-woman.webp"
                 alt=""
                 aria-hidden="true"
                 style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top",display:"block",visibility:"hidden"}}
@@ -1463,15 +1463,16 @@ export default function Home(){
             <div className="desktop-img-wrap" style={{flex:1,display:"flex",justifyContent:"flex-end",alignItems:"center",minWidth:0}}>
               {/* Desktop: immagine combinata */}
               <img
-                src="/laptopeiphoneinsiemeNEW.png"
+                src="/laptopeiphoneinsiemeNEW.webp"
                 alt="Dashboard Prenoty su desktop e mobile"
+                loading="lazy"
                 className="desktop-img-combined"
                 style={{width:"1756px",maxWidth:"none",height:"auto",objectFit:"contain",marginRight:"-200px",marginLeft:"-400px"}}
               />
               {/* Mobile: laptop + iPhone separati */}
               <div className="mobile-img-stack" style={{overflow:"hidden",margin:"0 -24px"}}>
-                <img src="/laptopmockupsprenotyconombra2NEW.png" alt="Dashboard Prenoty su laptop" style={{width:"160%",display:"block",marginBottom:24,marginLeft:"0%"}}/>
-                <img src="/Iphone17neroconombraNEW.png" alt="App Prenoty su iPhone" style={{width:"72%",display:"block",margin:"0 auto"}}/>
+                <img src="/laptopmockupsprenotyconombra2NEW.webp" alt="Dashboard Prenoty su laptop" loading="lazy" style={{width:"160%",display:"block",marginBottom:24,marginLeft:"0%"}}/>
+                <img src="/Iphone17neroconombraNEW.webp" alt="App Prenoty su iPhone" loading="lazy" style={{width:"72%",display:"block",margin:"0 auto"}}/>
               </div>
             </div>
           </div>
@@ -1499,19 +1500,19 @@ export default function Home(){
         <div className="steps-flow" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:28,maxWidth:1100,margin:"0 auto"}}>
           {[
             {t:"Registrati",          s:"Crea il tuo account in 2 minuti. Solo email e password.",
-              img:"/comefunziona1.png",
+              img:"/comefunziona1.webp",
               border:"linear-gradient(160deg,#00c9a7 0%,#6c5ce7 60%,#4a3cb5 100%)",
               glow:"0 0 40px 8px rgba(0,201,167,0.28),0 0 80px 24px rgba(108,92,231,0.18)",
               stepColor:"#5de279",
               icon:<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>},
             {t:"Personalizza",        s:"Aggiungi i tuoi servizi, orari e prezzi. La tua pagina è pronta.",
-              img:"/comefunziona2NEW.png",
+              img:"/comefunziona2NEW.webp",
               border:"linear-gradient(160deg,#6c5ce7 0%,#4a3cb5 100%)",
               glow:"0 0 40px 10px rgba(108,92,231,0.38),0 0 80px 28px rgba(74,60,181,0.22)",
               stepColor:"#5de279",
               icon:<><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></>},
             {t:"Condividi e incassa", s:"Manda il link ai tuoi clienti. Le prenotazioni arrivano da sole.",
-              img:"/comefunziona3NEW.png",
+              img:"/comefunziona3NEW.webp",
               border:"linear-gradient(160deg,#6c5ce7 0%,#a855f7 50%,#f9ca24 100%)",
               glow:"0 0 40px 8px rgba(108,92,231,0.25),0 0 80px 24px rgba(249,202,36,0.2)",
               stepColor:"#5de279",
@@ -1523,7 +1524,7 @@ export default function Home(){
                 {/* Inner scuro #16132e */}
                 <div style={{borderRadius:18,background:"#16132e",padding:8,display:"flex",flexDirection:"column",height:"100%",boxSizing:"border-box"}}>
                   {/* Immagine: aspetto naturale, MAI ritagliata, angoli arrotondati su tutti e 4 i lati */}
-                  <img src={img} alt={t} style={{width:"100%",height:"auto",aspectRatio:"2752 / 1536",objectFit:"cover",objectPosition:"center 84%",display:"block",borderRadius:12,flexShrink:0}}/>
+                  <img src={img} alt={t} loading="lazy" style={{width:"100%",height:"auto",aspectRatio:"2752 / 1536",objectFit:"cover",objectPosition:"center 84%",display:"block",borderRadius:12,flexShrink:0}}/>
                   {/* Contenuto */}
                   <div style={{padding:"16px 10px 8px",display:"flex",flexDirection:"column",flexGrow:1}}>
                     {/* Riga icona + step */}
@@ -1570,7 +1571,7 @@ export default function Home(){
           {/* Colonna destra — immagine */}
           <FadeIn delay={0.2} style={{flex:"1 1 300px",display:"flex",justifyContent:"center"}}>
             <div style={{borderRadius:26,padding:"3px",background:"linear-gradient(135deg,rgba(108,92,231,0.7) 0%,rgba(93,226,121,0.35) 50%,rgba(108,92,231,0.5) 100%)",width:"100%",maxWidth:isMobile?340:500}}>
-              <img src="/prenoty iphone app icon2.png" alt="Prenoty sulla schermata home" style={{width:"100%",borderRadius:25,objectFit:"contain",display:"block"}}/>
+              <img src="/prenoty iphone app icon2.webp" alt="Prenoty sulla schermata home" loading="lazy" style={{width:"100%",borderRadius:25,objectFit:"contain",display:"block"}}/>
             </div>
           </FadeIn>
         </div>
@@ -1842,7 +1843,7 @@ export default function Home(){
               <div style={{flex:"1 1 260px",minWidth:0,display:"flex",flexDirection:"column",gap:12}}>
                 {/* Team card */}
                 <div style={{background:"#fff",borderRadius:12,padding:"28px 24px",textAlign:"center",boxShadow:"0 2px 8px rgba(108,92,231,0.08)",border:"1px solid #e0dcff"}}>
-                  <img src="/team-photo2.png" alt="Il Team Prenoty" style={{width:96,height:96,borderRadius:"50%",objectFit:"cover",margin:"0 auto 14px",display:"block"}}/>
+                  <img src="/team-photo2.webp" alt="Il Team Prenoty" loading="lazy" style={{width:96,height:96,borderRadius:"50%",objectFit:"cover",margin:"0 auto 14px",display:"block"}}/>
                   <div style={{fontSize:15,fontWeight:700,color:"#13112a",marginBottom:4}}>Il Team Prenoty</div>
                   <div style={{fontSize:13,color:"#9b96c8",marginBottom:16}}>Genova, Italia</div>
                   <div style={{fontSize:13,color:"#6c5ce7",fontStyle:"italic",lineHeight:1.65}}>"Vogliamo che ogni professionista possa dedicarsi al suo lavoro, non alla burocrazia degli appuntamenti."</div>
