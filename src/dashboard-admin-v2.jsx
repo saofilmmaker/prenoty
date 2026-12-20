@@ -115,15 +115,15 @@ export default function DashboardAdmin() {
 
         // Carica conteggio prenotazioni per ogni salone
         const idSaloni = data.map(s => s.id);
-        const { data: prenData } = await supabase
-          .from("prenotazioni")
-          .select("salone_id")
-          .in("salone_id", idSaloni);
-
+        // Conteggio vero fatto da Supabase (senza scaricare le righe, quindi senza il limite di 1000)
         const countPren = {};
-        if (prenData) prenData.forEach(p => {
-          countPren[p.salone_id] = (countPren[p.salone_id] || 0) + 1;
-        });
+        await Promise.all(idSaloni.map(async (id) => {
+          const { count } = await supabase
+            .from("prenotazioni")
+            .select("id", { count: "exact", head: true })
+            .eq("salone_id", id);
+          countPren[id] = count || 0;
+        }));
 
         // Prezzi per piano (€/mese) — aggiorna quando definisci i piani Stripe
         const prezziPiano = { base: 19, pro: 29 };
