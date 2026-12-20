@@ -74,6 +74,20 @@ const CONFIG_ATTIVITA = {
 };
 
 
+// Supabase restituisce max 1000 righe per richiesta: questa legge a pezzi finche' finiscono.
+// "costruisci" deve restituire una query nuova ad ogni chiamata.
+async function leggiTutteLeRighe(costruisci) {
+  const PEZZO = 1000;
+  let tutte = [];
+  for (let da = 0; ; da += PEZZO) {
+    const { data, error } = await costruisci().range(da, da + PEZZO - 1);
+    if (error) return { data: null, error };
+    tutte = tutte.concat(data || []);
+    if (!data || data.length < PEZZO) break;
+  }
+  return { data: tutte, error: null };
+}
+
 // Normalizza numero di telefono: rimuove +39, 0039, spazi, trattini
 // es. +393456789000 → 3456789000, 39 3456789000 → 3456789000
 function normalizzaTel(tel) {
@@ -568,11 +582,12 @@ useEffect(() => {
 
       // Carica prenotazioni reali da Supabase
       if (saloneDb) {
-        const { data: prenDb } = await supabase
+        const { data: prenDb } = await leggiTutteLeRighe(() => supabase
           .from("prenotazioni")
           .select("*")
           .eq("salone_id", saloneDb.id)
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: false })
+          .order("id"));
 
         // Notifiche lette: da Supabase (cross-device) + localStorage (fallback offline)
         const letteDb = Array.isArray(saloneDb.notifiche_lette) ? saloneDb.notifiche_lette : [];
@@ -963,7 +978,7 @@ useEffect(() => {
     const [{ data: clientiDb }, { data: prenDb }] = await Promise.all([
       supabase.from("clienti").select("*").eq("salone_id", saloneId).order("ultima_visita", { ascending: false }),
       // Solo appuntamenti PASSATI (data <= oggi) e NON annullati → visite effettive
-      supabase.from("prenotazioni").select("telefono_cliente, data, ora, prezzo, nomi_servizi").eq("salone_id", saloneId).neq("stato", "annullato").lte("data", oggi).order("data", { ascending: false }),
+      leggiTutteLeRighe(() => supabase.from("prenotazioni").select("telefono_cliente, data, ora, prezzo, nomi_servizi").eq("salone_id", saloneId).neq("stato", "annullato").lte("data", oggi).order("data", { ascending: false }).order("id")),
     ]);
 
     // Conta visite, spesa e storico per numero di telefono (normalizzato)
@@ -1460,8 +1475,8 @@ useEffect(() => {
       await supabase.auth.getSession();
 
       // 2. Ricarica prenotazioni perse durante il background
-      const { data: prenDb } = await supabase
-        .from("prenotazioni").select("*").eq("salone_id", dbId).order("created_at", { ascending: false });
+      const { data: prenDb } = await leggiTutteLeRighe(() => supabase
+        .from("prenotazioni").select("*").eq("salone_id", dbId).order("created_at", { ascending: false }).order("id"));
       if (prenDb) {
         const letteDb_raw = await supabase.from("saloni").select("notifiche_lette").eq("id", dbId).maybeSingle();
         const letteDb = Array.isArray(letteDb_raw.data?.notifiche_lette) ? letteDb_raw.data.notifiche_lette : [];
